@@ -30,7 +30,7 @@ jobs:
         run: flutter pub get
 
       - name: Build iOS Application (.ipa)
-        run: flutter build ipa --no-codesign --android-skip-build-dependency-validation
+        run: flutter build ipa --no-codesign
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
