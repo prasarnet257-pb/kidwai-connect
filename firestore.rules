@@ -1,0 +1,124 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isVerifiedResident() {
+      return isAuthenticated() && (getUserData().isVerified == true);
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        getUserData().role == 'Super Administrator' ||
+        getUserData().role == 'RWA President' ||
+        getUserData().role == 'RWA Secretary' ||
+        getUserData().role == 'RWA Executive Member'
+      );
+    }
+
+    function isShopkeeper() {
+      return isAuthenticated() && getUserData().role == 'Shopkeeper';
+    }
+
+    // 1. Users Collection
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      allow update: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // 2. Executive Committee (Public Read)
+    match /rwa_executive/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 3. Residents Directory (Verified Resident & Admin Read Only)
+    match /residents/{residentId} {
+      allow read: if isVerifiedResident() || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // 4. Shops & Marketplace (Public Read)
+    match /shops/{shopId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (isShopkeeper() && resource.data.ownerUid == request.auth.uid);
+    }
+
+    // 5. Products (Public Read)
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin() || isShopkeeper();
+    }
+
+    // 6. Orders
+    match /orders/{orderId} {
+      allow read: if isAuthenticated() && (
+        resource.data.residentUid == request.auth.uid ||
+        isShopkeeper() ||
+        isAdmin()
+      );
+      allow create: if isVerifiedResident();
+      allow update: if isAdmin() || isShopkeeper() || (isAuthenticated() && resource.data.residentUid == request.auth.uid);
+    }
+
+    // 7. Domestic Help & Service Providers (Verified Resident Read Only)
+    match /service_providers/{providerId} {
+      allow read: if isVerifiedResident() || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /domestic_help/{helpId} {
+      allow read: if isVerifiedResident() || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // 8. Notices & Announcements (Public Read for Public Notices)
+    match /notices/{noticeId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 9. Complaints & Suggestions
+    match /complaints/{complaintId} {
+      allow read: if isAuthenticated() && (
+        resource.data.residentUid == request.auth.uid || isAdmin()
+      );
+      allow create: if isVerifiedResident();
+      allow update, delete: if isAdmin();
+    }
+
+    // 10. Emergency Contacts (Public Read)
+    match /emergency_contacts/{contactId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 11. Events (Public Read)
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 12. Documents (Public Read)
+    match /documents/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 13. Audit Logs (Admin Only)
+    match /admin_logs/{logId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
