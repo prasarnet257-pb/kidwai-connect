@@ -8,13 +8,14 @@ echo "=== 🚀 Building iOS IPA for Kidwai Connect ==="
 # 1. Fetch Flutter pub dependencies
 flutter pub get
 
-# 2. Run Pod install for iOS CocoaPods
+# 2. Deintegrate and fresh Pod install to sync Sandbox with Podfile.lock
 cd ios
-pod install
+pod deintegrate || true
+pod install --repo-update
 cd ..
 
 # 3. Build release iOS Archive / IPA
-flutter build ipa --export-options-plist=ios/ExportOptions.plist --release
+flutter build ipa --no-codesign
 
 echo "=== ✅ iOS IPA Build Completed Successfully! ==="
-echo "Artifact location: build/ios/ipa/kidwai_connect.ipa"
+echo "Artifact location: build/ios/archive/Runner.xcarchive"
