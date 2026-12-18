@@ -29,6 +29,12 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Install CocoaPods & Sync Sandbox
+        run: |
+          cd ios
+          pod install --repo-update
+          cd ..
+
       - name: Build iOS Application (.ipa)
         run: flutter build ipa --no-codesign
 
