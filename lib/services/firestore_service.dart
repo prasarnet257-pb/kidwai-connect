@@ -14,17 +14,17 @@ import '../models/document_model.dart';
 import 'mock_data_initializer.dart';
 
 class FirestoreService extends ChangeNotifier {
-  final FirebaseFirestore _db = FirebaseFirestore.instance;
+  FirebaseFirestore get _db => FirebaseFirestore.instance;
 
   // Local state caches
   List<RwaExecutiveModel> _executiveMembers = [];
   List<ResidentModel> _residents = [];
   List<ShopModel> _shops = [];
   List<ProductModel> _products = [];
-  List<OrderModel> _orders = [];
+  final List<OrderModel> _orders = [];
   List<ServiceProviderModel> _serviceProviders = [];
   List<NoticeModel> _notices = [];
-  List<ComplaintModel> _complaints = [];
+  final List<ComplaintModel> _complaints = [];
   List<EmergencyContactModel> _emergencyContacts = [];
   List<EventModel> _events = [];
   List<DocumentModel> _documents = [];

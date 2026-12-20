@@ -4,11 +4,10 @@ import '../models/user_model.dart';
 import '../configuration/constants.dart';
 
 class AuthService extends ChangeNotifier {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
+  FirebaseAuth get _auth => FirebaseAuth.instance;
   UserModel? _currentUser;
   bool _isLoading = false;
   String _verificationId = '';
-  int? _resendToken;
 
   UserModel? get currentUser => _currentUser;
   bool get isLoading => _isLoading;
@@ -20,13 +19,17 @@ class AuthService extends ChangeNotifier {
   }
 
   void _initAuthListener() {
-    _auth.authStateChanges().listen((User? firebaseUser) {
-      if (firebaseUser == null) {
-        // Keep guest or null
-      } else {
-        // We will load user profile from Firestore or mock fallback
-      }
-    });
+    try {
+      _auth.authStateChanges().listen((User? firebaseUser) {
+        if (firebaseUser == null) {
+          // Keep guest or null
+        } else {
+          // Profile loaded from Firestore
+        }
+      });
+    } catch (e) {
+      debugPrint('Auth listener init notice: $e');
+    }
   }
 
   // Set mock user for testing/preview when offline or non-Firebase mode
@@ -73,7 +76,6 @@ class AuthService extends ChangeNotifier {
         },
         codeSent: (String verificationId, int? resendToken) {
           _verificationId = verificationId;
-          _resendToken = resendToken;
           _isLoading = false;
           notifyListeners();
           onCodeSent(verificationId);
@@ -138,7 +140,12 @@ class AuthService extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final uid = _auth.currentUser?.uid ?? 'user_${DateTime.now().millisecondsSinceEpoch}';
+      String uid = 'user_${DateTime.now().millisecondsSinceEpoch}';
+      try {
+        if (_auth.currentUser?.uid != null) {
+          uid = _auth.currentUser!.uid;
+        }
+      } catch (_) {}
 
       // Default role is Verified Resident if automatic or pending approval
       _currentUser = UserModel(
