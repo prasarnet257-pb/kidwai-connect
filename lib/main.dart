@@ -14,7 +14,7 @@ import 'screens/splash_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize Firebase (Catch exception if already initialized or credentials unconfigured)
+  // Initialize Firebase safely (Catch exception if already initialized or credentials unconfigured)
   try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
@@ -24,10 +24,12 @@ void main() async {
   }
 
   // Set preferred orientation
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.portraitDown,
-  ]);
+  try {
+    await SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+  } catch (_) {}
 
   runApp(const KidwaiConnectApp());
 }
@@ -43,7 +45,14 @@ class KidwaiConnectApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AuthService()),
         ChangeNotifierProvider(create: (_) => FirestoreService()),
         ChangeNotifierProvider(create: (_) => StorageService()),
-        ChangeNotifierProvider(create: (_) => NotificationService()..initialize()),
+        ChangeNotifierProvider(
+          create: (_) {
+            final service = NotificationService();
+            // Asynchronously initialize without blocking app startup
+            service.initialize();
+            return service;
+          },
+        ),
       ],
       child: Consumer<AppLocalization>(
         builder: (context, localization, child) {

@@ -2,21 +2,21 @@ import 'package:flutter/foundation.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
 class NotificationService extends ChangeNotifier {
-  final FirebaseMessaging _fcm = FirebaseMessaging.instance;
   String? _fcmToken;
 
   String? get fcmToken => _fcmToken;
 
   Future<void> initialize() async {
     try {
-      NotificationSettings settings = await _fcm.requestPermission(
+      final FirebaseMessaging fcm = FirebaseMessaging.instance;
+      NotificationSettings settings = await fcm.requestPermission(
         alert: true,
         badge: true,
         sound: true,
       );
 
       if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-        _fcmToken = await _fcm.getToken();
+        _fcmToken = await fcm.getToken();
         debugPrint('FCM Token: $_fcmToken');
       }
 
@@ -34,7 +34,8 @@ class NotificationService extends ChangeNotifier {
 
   Future<void> subscribeToTopic(String topic) async {
     try {
-      await _fcm.subscribeToTopic(topic);
+      final FirebaseMessaging fcm = FirebaseMessaging.instance;
+      await fcm.subscribeToTopic(topic);
     } catch (_) {}
   }
 }
