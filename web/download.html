@@ -10,7 +10,7 @@
             background-color: #f5f7f6;
             color: #212121;
             margin: 0;
-            padding: 0;
+            padding: 20px 0;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -21,7 +21,7 @@
             padding: 32px;
             border-radius: 16px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            max-width: 440px;
+            max-width: 480px;
             width: 90%;
             text-align: center;
             border: 1px solid #e0e0e0;
@@ -53,28 +53,35 @@
             margin-bottom: 24px;
         }
         .btn-download {
-            display: inline-block;
+            display: block;
             background-color: #1b5e20;
             color: white;
-            padding: 14px 28px;
-            font-size: 15px;
+            padding: 14px 20px;
+            font-size: 14px;
             font-weight: 600;
             text-decoration: none;
             border-radius: 10px;
             box-shadow: 0 2px 8px rgba(27,94,32,0.3);
+            margin-bottom: 12px;
             transition: background-color 0.2s;
         }
-        .btn-download:hover {
-            background-color: #2e7d32;
+        .btn-download.ios {
+            background-color: #007aff;
+            box-shadow: 0 2px 8px rgba(0,122,255,0.3);
+        }
+        .btn-download.web {
+            background-color: #212121;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
         .info-box {
-            margin-top: 24px;
-            padding: 12px;
+            margin-top: 20px;
+            padding: 14px;
             background-color: #f9f9f9;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 12px;
-            color: #616161;
+            color: #424242;
             text-align: left;
+            line-height: 1.5;
         }
     </style>
 </head>
@@ -86,16 +93,27 @@
         <h1>RWA TYPE 5 EAST KIDWAI NAGAR</h1>
         <p class="subtitle">Central Government General Pool Flats • New Delhi</p>
 
+        <!-- Android Download Button -->
         <a href="download/KidwaiConnect.apk" class="btn-download" download>
-            📲 DOWNLOAD ANDROID APK (v1.0.0)
+            🤖 DOWNLOAD ANDROID APK (v1.0.0)
+        </a>
+
+        <!-- iOS Download Button -->
+        <a href="https://github.com/prasarnet257-pb/kidwai-connect/actions" target="_blank" class="btn-download ios">
+            🍏 DOWNLOAD iOS BUILD ARTIFACT (iPhone)
+        </a>
+
+        <!-- Web App Button -->
+        <a href="index.html" class="btn-download web">
+            🌐 OPEN INTERACTIVE WEB APP
         </a>
 
         <div class="info-box">
-            <strong>Installation Instructions:</strong><br>
-            1. Tap the download button above.<br>
-            2. Open the downloaded <code>KidwaiConnect.apk</code> file.<br>
-            3. Tap <strong>"Install"</strong> (Enable <em>"Install from unknown sources"</em> if prompted by Android).<br>
-            4. Open <strong>Kidwai Connect</strong> on your phone!
+            <strong>📲 iPhone 11 Installation Instructions:</strong><br>
+            1. Tap <strong>"OPEN INTERACTIVE WEB APP"</strong> in Safari on your iPhone.<br>
+            2. Tap Safari's <strong>Share button</strong> (square with arrow).<br>
+            3. Tap <strong>"Add to Home Screen"</strong>.<br>
+            4. The <strong>Kidwai Connect</strong> icon will be added to your iPhone home screen!
         </div>
     </div>
 </body>
