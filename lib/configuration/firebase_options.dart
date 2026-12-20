@@ -4,8 +4,7 @@ import 'package:flutter/foundation.dart'
 
 /// Default [FirebaseOptions] for use with your Firebase apps.
 ///
-/// Example configuration for RWA TYPE 5 EAST KIDWAI NAGAR application.
-/// Replace placeholder keys with your actual Firebase Console configuration keys.
+/// Configured for RWA TYPE 5 EAST KIDWAI NAGAR application.
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
@@ -20,13 +19,11 @@ class DefaultFirebaseOptions {
         return macos;
       case TargetPlatform.windows:
         throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI.',
+          'DefaultFirebaseOptions have not been configured for windows.',
         );
       case TargetPlatform.linux:
         throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for linux - '
-          'you can reconfigure this by running the FlutterFire CLI.',
+          'DefaultFirebaseOptions have not been configured for linux.',
         );
       default:
         throw UnsupportedError(
@@ -36,37 +33,38 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyA_KidwaiConnect_WebApiKeyPlaceholder',
-    appId: '1:123456789012:web:abcdef123456',
-    messagingSenderId: '123456789012',
+    apiKey: 'AIzaSyBTPL3ZmD5DHD3_Ete9WTaRLZrd8Ve0h8c',
+    appId: '1:472382079963:web:68ada6277462b2c4d71dfe',
+    messagingSenderId: '472382079963',
     projectId: 'kidwai-connect-rwa',
     authDomain: 'kidwai-connect-rwa.firebaseapp.com',
-    storageBucket: 'kidwai-connect-rwa.appspot.com',
+    storageBucket: 'kidwai-connect-rwa.firebasestorage.app',
+    measurementId: 'G-HDP8N74ZT7',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyA_KidwaiConnect_AndroidApiKeyPlaceholder',
-    appId: '1:123456789012:android:abcdef123456',
-    messagingSenderId: '123456789012',
+    apiKey: 'AIzaSyBTPL3ZmD5DHD3_Ete9WTaRLZrd8Ve0h8c',
+    appId: '1:472382079963:android:abcdef123456',
+    messagingSenderId: '472382079963',
     projectId: 'kidwai-connect-rwa',
-    storageBucket: 'kidwai-connect-rwa.appspot.com',
+    storageBucket: 'kidwai-connect-rwa.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyA_KidwaiConnect_IosApiKeyPlaceholder',
-    appId: '1:123456789012:ios:abcdef123456',
-    messagingSenderId: '123456789012',
+    apiKey: 'AIzaSyABGLBHbCG8DBSmgVA4BQwsWsEAPP4K9hw',
+    appId: '1:472382079963:ios:bafb4ac6fdfa630fd71dfe',
+    messagingSenderId: '472382079963',
     projectId: 'kidwai-connect-rwa',
-    storageBucket: 'kidwai-connect-rwa.appspot.com',
+    storageBucket: 'kidwai-connect-rwa.firebasestorage.app',
     iosBundleId: 'com.kidwai.rwa.kidwaiConnect',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyA_KidwaiConnect_MacosApiKeyPlaceholder',
-    appId: '1:123456789012:ios:abcdef123456',
-    messagingSenderId: '123456789012',
+    apiKey: 'AIzaSyABGLBHbCG8DBSmgVA4BQwsWsEAPP4K9hw',
+    appId: '1:472382079963:ios:bafb4ac6fdfa630fd71dfe',
+    messagingSenderId: '472382079963',
     projectId: 'kidwai-connect-rwa',
-    storageBucket: 'kidwai-connect-rwa.appspot.com',
+    storageBucket: 'kidwai-connect-rwa.firebasestorage.app',
     iosBundleId: 'com.kidwai.rwa.kidwaiConnect',
   );
 }
