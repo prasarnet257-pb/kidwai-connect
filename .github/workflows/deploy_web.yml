@@ -35,6 +35,12 @@ jobs:
       - name: Build Flutter Web App
         run: flutter build web --base-href "/kidwai-connect/"
 
+      - name: Copy Download Page and APK to Web Output
+        run: |
+          cp web/download.html build/web/download.html || true
+          mkdir -p build/web/download
+          cp -r web/download/* build/web/download/ || true
+
       - name: Deploy to GitHub Pages gh-pages branch
         uses: peaceiris/actions-gh-pages@v3
         with:
